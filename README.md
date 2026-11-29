@@ -30,6 +30,9 @@ Relevant files: [firmware](hardware/wayfinder_rover/wayfinder_rover.ino), [gatew
 - `local_gateway_plain.py` — dependency-free local backend on port 8000.
 - `wokwi-esp32/` — Wokwi and PlatformIO project: ESP32, HC-SR04 and scanning servo.
 - `docs/components.pdf` — supplied component list.
+- `docs/project.md` — developer guide to the whole repository, mainly the camera-guided `vision_nav/` system (protocols, settings, known weak points).
+- `docs/event_brief.md` — schedule, challenges, judging criteria and rules from the organisers' material.
+- `docs/CoolRover_presentation.pdf` — PDF export of `CoolRover_presentation.pptx`.
 
 ## Local run
 
@@ -70,5 +73,8 @@ The firmware and hardware experiments from `main` live under `hardware/`:
 - `hardware/wayfinder_rover/` — **active firmware**: Wi-Fi hotspot signal hunt, L298N motors and a fixed forward HC-SR04.
 - `hardware/ble_distance_finder/` — isolated Bluetooth RSSI experiment; it is not part of the rover mission.
 - `hardware/sonar-scanner/` — stationary HC-SR04 + SG90 scanning experiment and viewer.
+- `hardware/wifi_range_finder/` — joins a phone hotspot and shows the estimated distance to it on the LED matrix; set your own hotspot name and password before uploading.
+- `hardware/robot_beacon/` — BLE beacon sketches (UNO R4 and ESP32) that advertise the same service UUID, used to test the Android app.
+- `hardware/buzzer/` — buzzer wiring test that plays a short riff.
 
 The Bluetooth experiment estimates proximity only from RSSI. It cannot determine bearing from one antenna, so the rover must still sample while moving or use another directional method to choose a direction.
